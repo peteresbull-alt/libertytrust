@@ -1,7 +1,7 @@
 {
-  "name": "Liberty Trust",
-  "short_name": "Liberty Trust",
-  "description": "Secure online banking and wealth management platform.",
+  "name": "Liberty Crest",
+  "short_name": "Liberty Crest",
+  "description": "Liberty Crest Equity — secure online banking and wealth management.",
   "icons": [
     { "src": "/static/icons/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/static/icons/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }

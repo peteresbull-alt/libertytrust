@@ -237,7 +237,8 @@ CORS_ALLOWED_ORIGINS = [
     'http://localhost:8000',
     'http://localhost:8001',
     # Add production frontend URL here
-    'https://www.libertytrustequity.com',
+    'https://libertycrestequity.com',
+    'https://www.libertycrestequity.com',
     'https://libertytrust.vercel.app',
 ]
 
@@ -314,7 +315,8 @@ CSRF_TRUSTED_ORIGINS = [
     'http://127.0.0.1:8001',
 
     # Add production URLs here
-    'https://www.libertytrustequity.com',
+    'https://libertycrestequity.com',
+    'https://www.libertycrestequity.com',
     'https://libertytrust.vercel.app',
 
 ]
@@ -328,13 +330,13 @@ X_FRAME_OPTIONS = 'DENY'
 
 APP_NAME = 'Online FE'
 FRONTEND_URL = 'http://localhost:3000'
-SITE_URL = config('SITE_URL', default='https://www.libertytrustequity.com')
+SITE_URL = config('SITE_URL', default='https://www.libertycrestequity.com')
 
 # ============================================
 # RESEND (TRANSACTIONAL EMAIL)
 # ============================================
 RESEND_KEY = config('RESEND_KEY', default='')
-RESEND_FROM_EMAIL = config('RESEND_FROM_EMAIL', default='Liberty Trust Equity <no-reply@libertytrustequity.com>')
+RESEND_FROM_EMAIL = config('RESEND_FROM_EMAIL', default='Liberty Crest Equity <no-reply@libertycrestequity.com>')
 
 
 
