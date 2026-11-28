@@ -4,7 +4,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{% block title %}{{ title }} - Liberty Crest{% endblock %}</title>
+    <title>{% block title %}{{ title }} | Liberty Crest Equity{% endblock %}</title>
 
     <!-- ===================== FAVICONS ===================== -->
     <link rel="icon" type="image/x-icon"       href="{% static 'icons/favicon.ico' %}" />
@@ -18,27 +18,27 @@
     <!-- ===================== SEO: Core ===================== -->
     <meta name="description" content="{% block meta_description %}Liberty Crest Equity — secure online banking, instant transfers and wealth management built for modern individuals.{% endblock %}" />
     <meta name="keywords"    content="{% block meta_keywords %}Liberty Crest, Liberty Crest Equity, online banking, secure transfers, wealth management, financial freedom, personal finance{% endblock %}" />
-    <meta name="robots"      content="index, follow" />
-    <meta name="author"      content="Liberty Crest" />
-    <link rel="canonical"    href="{% block canonical %}{{ request.build_absolute_uri }}{% endblock %}" />
+    <meta name="robots"      content="{% block meta_robots %}noindex, nofollow{% endblock %}" />
+    <meta name="author"      content="Liberty Crest Equity" />
+    <link rel="canonical"    href="{% block canonical %}{{ canonical_url }}{% endblock %}" />
 
     <!-- ===================== SEO: Open Graph ===================== -->
     <meta property="og:type"        content="website" />
-    <meta property="og:site_name"   content="Liberty Crest" />
-    <meta property="og:title"       content="{% block og_title %}{% block title2 %}{{ title }} - Liberty Crest{% endblock %}{% endblock %}" />
+    <meta property="og:locale"      content="en_US" />
+    <meta property="og:site_name"   content="Liberty Crest Equity" />
+    <meta property="og:title"       content="{% block og_title %}{% block title2 %}{{ title }} | Liberty Crest Equity{% endblock %}{% endblock %}" />
     <meta property="og:description" content="{% block og_description %}Secure online banking and wealth management with Liberty Crest Equity.{% endblock %}" />
-    <meta property="og:image"       content="{% block og_image %}https://www.libertycrestequity.com{% static 'images/og-image.png' %}{% endblock %}" />
+    <meta property="og:image"       content="{% block og_image %}{{ SITE_URL }}{% static 'images/og-image.png' %}{% endblock %}" />
     <meta property="og:image:width"  content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt"    content="Liberty Crest — Your Wealth. Amplified." />
-    <meta property="og:url"         content="{{ request.build_absolute_uri }}" />
+    <meta property="og:url"         content="{{ canonical_url }}" />
 
     <!-- ===================== SEO: Twitter Card ===================== -->
     <meta name="twitter:card"        content="summary_large_image" />
-    <meta name="twitter:site"        content="@LibertyCrest" />
-    <meta name="twitter:title"       content="{% block tw_title %}{{ title }} - Liberty Crest{% endblock %}" />
+    <meta name="twitter:title"       content="{% block tw_title %}{{ title }} | Liberty Crest Equity{% endblock %}" />
     <meta name="twitter:description" content="{% block tw_description %}Secure online banking and wealth management with Liberty Crest Equity.{% endblock %}" />
-    <meta name="twitter:image"       content="{% block tw_image %}https://www.libertycrestequity.com{% static 'images/og-image.png' %}{% endblock %}" />
+    <meta name="twitter:image"       content="{% block tw_image %}{{ SITE_URL }}{% static 'images/og-image.png' %}{% endblock %}" />
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>

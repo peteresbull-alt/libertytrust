@@ -18,6 +18,9 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
+from django.contrib.sitemaps.views import sitemap
+
+from app.seo import robots_txt, sitemaps
 
 
 admin.site.site_header = "Liberty Crest Equity Administration"
@@ -27,6 +30,8 @@ admin.site.index_title = "Welcome to Liberty Crest Equity Admin Portal"
 
 
 urlpatterns = [
+    path('robots.txt', robots_txt, name='robots_txt'),
+    path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='django.contrib.sitemaps.views.sitemap'),
     path('admin/', admin.site.urls),
     path('', include('app.urls')),
 ]

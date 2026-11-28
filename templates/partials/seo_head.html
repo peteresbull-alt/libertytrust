@@ -1,0 +1,43 @@
+{% load static %}{% comment %}
+  Shared <head> SEO block for standalone pages.
+  Usage: {% include "partials/seo_head.html" with seo_title="…" seo_description="…" seo_robots="noindex, nofollow" %}
+  seo_robots defaults to "index, follow". Canonical / og:url come from the seo_context processor.
+{% endcomment %}
+    <!-- ===================== FAVICONS ===================== -->
+    <link rel="icon" type="image/x-icon"            href="{% static 'icons/favicon.ico' %}" />
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'icons/favicon-16x16.png' %}" />
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'icons/favicon-32x32.png' %}" />
+    <link rel="apple-touch-icon" sizes="180x180"    href="{% static 'icons/apple-touch-icon.png' %}" />
+    <link rel="manifest"                            href="{% static 'icons/site.webmanifest' %}" />
+    <meta name="theme-color" content="#10b981" />
+    <meta name="msapplication-TileColor" content="#10b981" />
+
+    <!-- ===================== SEO: Core ===================== -->
+    <meta name="description" content="{{ seo_description }}" />
+    <meta name="robots"      content="{{ seo_robots|default:'index, follow, max-image-preview:large, max-snippet:-1' }}" />
+    <meta name="author"      content="Liberty Crest Equity" />
+    <meta name="application-name" content="Liberty Crest" />
+    <meta name="apple-mobile-web-app-title" content="Liberty Crest" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="canonical"    href="{{ canonical_url }}" />
+
+    <!-- ===================== SEO: Open Graph ===================== -->
+    <meta property="og:type"         content="website" />
+    <meta property="og:locale"       content="en_US" />
+    <meta property="og:site_name"    content="Liberty Crest Equity" />
+    <meta property="og:title"        content="{{ seo_title }}" />
+    <meta property="og:description"  content="{{ seo_description }}" />
+    <meta property="og:url"          content="{{ canonical_url }}" />
+    <meta property="og:image"        content="{{ SITE_URL }}{% static 'images/og-image.png' %}" />
+    <meta property="og:image:secure_url" content="{{ SITE_URL }}{% static 'images/og-image.png' %}" />
+    <meta property="og:image:type"   content="image/png" />
+    <meta property="og:image:width"  content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt"    content="Liberty Crest — Your Wealth. Amplified." />
+
+    <!-- ===================== SEO: Twitter Card ===================== -->
+    <meta name="twitter:card"        content="summary_large_image" />
+    <meta name="twitter:title"       content="{{ seo_title }}" />
+    <meta name="twitter:description" content="{{ seo_description }}" />
+    <meta name="twitter:image"       content="{{ SITE_URL }}{% static 'images/og-image.png' %}" />
+    <meta name="twitter:image:alt"   content="Liberty Crest — Your Wealth. Amplified." />

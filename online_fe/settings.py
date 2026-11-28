@@ -58,6 +58,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django.contrib.humanize', 
+    'django.contrib.sitemaps',
 
     # Third Parties Apps
     'cloudinary_storage',
@@ -93,6 +94,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'app.seo.SEOHeadersMiddleware',
 ]
 
 ROOT_URLCONF = 'online_fe.urls'
@@ -110,6 +112,7 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 'app.context_processors.notifications_processor',
                 'app.context_processors.currency_processor',
+                'app.seo.seo_context',
             ],
         },
     },

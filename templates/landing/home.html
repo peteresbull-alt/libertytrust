@@ -4,41 +4,84 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Liberty Crest — Your Wealth. Amplified.</title>
+    <title>Liberty Crest Equity | Online Banking &amp; Wealth Management</title>
+{% with seo_title="Liberty Crest Equity — Your Wealth. Amplified." seo_description="Open a Liberty Crest Equity account in minutes. Secure online banking, instant international transfers, multi-currency accounts and smart wealth tools." %}{% include "partials/seo_head.html" %}{% endwith %}
+    <meta name="keywords" content="Liberty Crest, Liberty Crest Equity, online banking, digital bank account, wealth management, international transfers, multi-currency account, secure banking" />
 
-    <!-- ===================== FAVICONS ===================== -->
-    <link rel="icon" type="image/x-icon"       href="{% static 'icons/favicon.ico' %}" />
-    <link rel="icon" type="image/png" sizes="16x16"  href="{% static 'icons/favicon-16x16.png' %}" />
-    <link rel="icon" type="image/png" sizes="32x32"  href="{% static 'icons/favicon-32x32.png' %}" />
-    <link rel="apple-touch-icon" sizes="180x180"     href="{% static 'icons/apple-touch-icon.png' %}" />
-    <link rel="manifest"                             href="{% static 'icons/site.webmanifest' %}" />
-    <meta name="theme-color" content="#10b981" />
-    <meta name="msapplication-TileColor" content="#10b981" />
+    <!-- ===================== Structured data (JSON-LD) ===================== -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": ["Organization", "FinancialService"],
+          "@id": "{{ SITE_URL }}/#organization",
+          "name": "Liberty Crest Equity",
+          "alternateName": "Liberty Crest",
+          "url": "{{ SITE_URL }}/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "{{ SITE_URL }}{% static 'images/LibertyCrest.png' %}",
+            "width": 1000,
+            "height": 400
+          },
+          "image": "{{ SITE_URL }}{% static 'images/og-image.png' %}",
+          "description": "Secure online banking, instant transfers, multi-currency accounts and wealth management.",
+          "email": "support@libertycrestequity.com",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "email": "support@libertycrestequity.com",
+            "availableLanguage": ["English"],
+            "hoursAvailable": "Mo-Su 00:00-23:59"
+          },
+          "currenciesAccepted": "USD, EUR, GBP",
+          "areaServed": "Worldwide"
+        },
+        {
+          "@type": "WebSite",
+          "@id": "{{ SITE_URL }}/#website",
+          "url": "{{ SITE_URL }}/",
+          "name": "Liberty Crest Equity",
+          "alternateName": "Liberty Crest",
+          "inLanguage": "en",
+          "publisher": { "@id": "{{ SITE_URL }}/#organization" }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "{{ SITE_URL }}/#webpage",
+          "url": "{{ SITE_URL }}/",
+          "name": "Liberty Crest Equity | Online Banking & Wealth Management",
+          "isPartOf": { "@id": "{{ SITE_URL }}/#website" },
+          "about": { "@id": "{{ SITE_URL }}/#organization" },
+          "primaryImageOfPage": "{{ SITE_URL }}{% static 'images/og-image.png' %}",
+          "inLanguage": "en"
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "{{ SITE_URL }}/#faq",
+          "mainEntity": [
+            { "@type": "Question", "name": "How do I open a Liberty Crest account?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Click \"Create Account\" and complete registration in under 5 minutes. You'll need a valid email, basic personal details, and a government-issued ID for verification. Once verified, your portfolio is fully active." } },
+            { "@type": "Question", "name": "Are my funds protected?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes. Liberty Crest employs 256-bit SSL encryption, multi-factor authentication, and round-the-clock fraud monitoring. Your capital is safeguarded by enterprise-grade security infrastructure." } },
+            { "@type": "Question", "name": "What currencies can I hold?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Liberty Crest supports USD, EUR, and GBP multi-currency portfolios with competitive exchange rates and zero foreign transaction penalties. More currencies are added regularly." } },
+            { "@type": "Question", "name": "How fast are fund transfers?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Domestic transfers are processed instantly. International transfers typically settle within seconds to minutes depending on the destination." } },
+            { "@type": "Question", "name": "Is Liberty Crest available in my country?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Liberty Crest operates across 150+ countries and is constantly expanding. Create an account to check availability in your specific region." } },
+            { "@type": "Question", "name": "Are there fees for maintaining an account?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Zero monthly account fees and zero hidden charges. Premium membership offers additional benefits for power users." } }
+          ]
+        }
+      ]
+    }
+    </script>
 
-    <!-- ===================== SEO: Core ===================== -->
-    <meta name="description" content="Liberty Crest Equity — secure online banking, instant transfers and wealth management built for modern individuals. Open your account today." />
-    <meta name="keywords"    content="Liberty Crest, Liberty Crest Equity, online banking, secure wealth management, financial freedom, savings, investments, personal finance" />
-    <meta name="robots"      content="index, follow" />
-    <meta name="author"      content="Liberty Crest" />
-    <link rel="canonical"    href="https://www.libertycrestequity.com/" />
-
-    <!-- ===================== SEO: Open Graph ===================== -->
-    <meta property="og:type"        content="website" />
-    <meta property="og:site_name"   content="Liberty Crest" />
-    <meta property="og:title"       content="Liberty Crest — Your Wealth. Amplified." />
-    <meta property="og:description" content="Secure online banking, instant transfers and wealth management built for modern individuals." />
-    <meta property="og:image"       content="https://www.libertycrestequity.com{% static 'images/og-image.png' %}" />
-    <meta property="og:image:width"  content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt"    content="Liberty Crest — Your Wealth. Amplified." />
-    <meta property="og:url"         content="https://www.libertycrestequity.com/" />
-
-    <!-- ===================== SEO: Twitter Card ===================== -->
-    <meta name="twitter:card"        content="summary_large_image" />
-    <meta name="twitter:site"        content="@LibertyCrest" />
-    <meta name="twitter:title"       content="Liberty Crest — Your Wealth. Amplified." />
-    <meta name="twitter:description" content="Secure online banking, instant transfers and wealth management built for modern individuals." />
-    <meta name="twitter:image"       content="https://www.libertycrestequity.com{% static 'images/og-image.png' %}" />
+    <!-- Preload hero image (Largest Contentful Paint) -->
+    <link rel="preload" as="image" href="https://res.cloudinary.com/djspmrmxw/image/upload/f_auto,q_auto,c_limit,w_1400/v1769082109/woman-7895953_1280_zjwwhu.jpg" fetchpriority="high" />
+    <link rel="preconnect" href="https://res.cloudinary.com" />
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -312,11 +355,11 @@
 
           <!-- Auth Buttons -->
           <div class="flex items-center space-x-3">
-            <a href="/login"
+            <a href="/login/"
                class="hidden sm:inline-flex items-center px-5 py-2.5 text-sm font-semibold text-pearl/80 hover:text-pearl border border-pearl/10 hover:border-pearl/30 rounded-full transition-all duration-300">
               Sign In
             </a>
-            <a href="/register"
+            <a href="/register/"
                class="inline-flex items-center px-5 py-2.5 text-sm font-bold text-onyx bg-emerald-400 hover:bg-emerald-300 rounded-full transition-all duration-300 shadow-lg shadow-emerald-500/20 hover:shadow-emerald-400/30">
               Get Started
               <svg class="ml-1.5 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -341,8 +384,8 @@
           <a href="#stories"      class="flex items-center px-4 py-3 text-sm font-medium text-pearl/70 hover:text-pearl hover:bg-pearl/5 rounded-xl transition-all" onclick="toggleMenu()">Stories</a>
           <a href="#faq"          class="flex items-center px-4 py-3 text-sm font-medium text-pearl/70 hover:text-pearl hover:bg-pearl/5 rounded-xl transition-all" onclick="toggleMenu()">FAQ</a>
           <div class="pt-4 border-t border-pearl/10 grid grid-cols-2 gap-3">
-            <a href="/login"    class="flex items-center justify-center px-4 py-3 text-sm font-semibold text-pearl border border-pearl/20 rounded-full hover:border-pearl/40 transition-all">Sign In</a>
-            <a href="/register" class="flex items-center justify-center px-4 py-3 text-sm font-bold text-onyx bg-emerald-400 rounded-full hover:bg-emerald-300 transition-all">Create Account</a>
+            <a href="/login/"    class="flex items-center justify-center px-4 py-3 text-sm font-semibold text-pearl border border-pearl/20 rounded-full hover:border-pearl/40 transition-all">Sign In</a>
+            <a href="/register/" class="flex items-center justify-center px-4 py-3 text-sm font-bold text-onyx bg-emerald-400 rounded-full hover:bg-emerald-300 transition-all">Create Account</a>
           </div>
         </div>
       </div>
@@ -351,6 +394,7 @@
     <!-- ======================================================
          HERO SECTION
     ====================================================== -->
+    <main id="main-content">
     <section class="relative min-h-screen hero-bg flex flex-col justify-center pt-24 pb-16 px-6 lg:px-12 overflow-hidden">
       <!-- Background blobs -->
       <div class="absolute top-1/3 right-0 w-[600px] h-[600px] rounded-full bg-emerald-500/5 blur-3xl pointer-events-none"></div>
@@ -393,14 +437,14 @@
 
             <!-- CTAs -->
             <div class="flex flex-col sm:flex-row gap-4 reveal delay-300">
-              <a href="/register"
+              <a href="/register/"
                  class="group inline-flex items-center justify-center px-8 py-4 text-base font-bold text-onyx bg-emerald-400 hover:bg-emerald-300 rounded-full transition-all duration-300 shadow-xl shadow-emerald-500/20 hover:shadow-emerald-400/30 hover:-translate-y-1">
                 Create Free Account
                 <svg class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
                 </svg>
               </a>
-              <a href="/login"
+              <a href="/login/"
                  class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-pearl/80 hover:text-pearl border border-pearl/10 hover:border-pearl/30 rounded-full transition-all duration-300 hover:-translate-y-1">
                 Sign Into Account
               </a>
@@ -427,8 +471,9 @@
           <div class="relative reveal delay-200">
             <!-- Main image -->
             <div class="relative rounded-3xl overflow-hidden" style="box-shadow: 0 0 40px rgba(16,185,129,0.2), 0 0 80px rgba(16,185,129,0.08);">
-              <img src="https://res.cloudinary.com/djspmrmxw/image/upload/v1769082109/woman-7895953_1280_zjwwhu.jpg"
-                   class="w-full h-[520px] lg:h-[600px] object-cover" alt="Liberty Crest">
+              <img src="https://res.cloudinary.com/djspmrmxw/image/upload/f_auto,q_auto,c_limit,w_1400/v1769082109/woman-7895953_1280_zjwwhu.jpg"
+                   class="w-full h-[520px] lg:h-[600px] object-cover" alt="Smiling woman managing her finances with Liberty Crest online banking"
+                   fetchpriority="high" decoding="async">
               <div class="absolute inset-0 bg-gradient-to-t from-onyx/60 via-transparent to-transparent"></div>
             </div>
 
@@ -521,8 +566,8 @@
           <div class="lg:col-span-5 reveal">
             <div class="relative">
               <div class="rounded-3xl overflow-hidden aspect-[4/5]">
-                <img src="https://res.cloudinary.com/djspmrmxw/image/upload/v1769082109/ai-generated-8478468_1280_ghbzov.jpg"
-                     class="w-full h-full object-cover" alt="LTB Community">
+                <img loading="lazy" decoding="async" src="https://res.cloudinary.com/djspmrmxw/image/upload/f_auto,q_auto,c_limit,w_1400/v1769082109/ai-generated-8478468_1280_ghbzov.jpg"
+                     class="w-full h-full object-cover" alt="Liberty Crest members collaborating">
               </div>
               <div class="absolute -bottom-8 -right-4 lg:-right-8 glass-dark rounded-2xl p-6 shadow-2xl border border-emerald-500/10">
                 <div class="text-5xl font-bold text-gold-gradient mb-1" style="font-variant-numeric: tabular-nums;">100K+</div>
@@ -609,7 +654,7 @@
                 </div>
               </div>
               <div class="relative overflow-hidden min-h-[220px]">
-                <img src="https://res.cloudinary.com/djspmrmxw/image/upload/v1769082647/receptionists-5975962_1280_strdgd.jpg"
+                <img loading="lazy" decoding="async" src="https://res.cloudinary.com/djspmrmxw/image/upload/f_auto,q_auto,c_limit,w_1400/v1769082647/receptionists-5975962_1280_strdgd.jpg"
                      class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700" alt="">
                 <div class="absolute inset-0 bg-gradient-to-r from-iron/90 to-transparent"></div>
               </div>
@@ -641,7 +686,7 @@
           <!-- Analytics -->
           <div class="group glass-dark rounded-3xl overflow-hidden hover:border-gold-500/20 transition-all duration-500 hover-lift reveal delay-100 gradient-border-anim">
             <div class="relative h-44 overflow-hidden">
-              <img src="https://res.cloudinary.com/djspmrmxw/image/upload/v1769085794/laptop-computer-with-company-profit-progress-screen_rllqrp.jpg"
+              <img loading="lazy" decoding="async" src="https://res.cloudinary.com/djspmrmxw/image/upload/f_auto,q_auto,c_limit,w_1400/v1769085794/laptop-computer-with-company-profit-progress-screen_rllqrp.jpg"
                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="">
               <div class="absolute inset-0 bg-gradient-to-t from-iron to-transparent opacity-90"></div>
             </div>
@@ -677,7 +722,7 @@
           <!-- Global Access -->
           <div class="group glass-dark rounded-3xl overflow-hidden hover:border-emerald-500/20 transition-all duration-500 hover-lift reveal delay-300 gradient-border-anim">
             <div class="relative h-44 overflow-hidden">
-              <img src="https://res.cloudinary.com/djspmrmxw/image/upload/v1769086677/earth-2254769_1280_rbczfr.jpg"
+              <img loading="lazy" decoding="async" src="https://res.cloudinary.com/djspmrmxw/image/upload/f_auto,q_auto,c_limit,w_1400/v1769086677/earth-2254769_1280_rbczfr.jpg"
                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="">
               <div class="absolute inset-0 bg-gradient-to-t from-iron to-transparent opacity-85"></div>
               <div class="absolute bottom-3 left-4">
@@ -699,15 +744,15 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
                   </svg>
                 </div>
-                <h3 class="text-3xl font-bold text-pearl mb-4">LTB Premium Membership</h3>
+                <h3 class="text-3xl font-bold text-pearl mb-4">Liberty Crest Premium Membership</h3>
                 <p class="text-pearl/40 leading-relaxed max-w-md">Unlock unlimited cashback rewards, priority fund access, dedicated wealth advisors, and exclusive investment opportunities reserved for members only.</p>
-                <a href="/register" class="mt-8 inline-flex items-center gap-2 text-gold-400 text-sm font-semibold hover:text-gold-300 transition-colors">
+                <a href="/register/" class="mt-8 inline-flex items-center gap-2 text-gold-400 text-sm font-semibold hover:text-gold-300 transition-colors">
                   <span>Explore Premium</span>
                   <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                 </a>
               </div>
               <div class="relative overflow-hidden min-h-[280px]">
-                <img src="https://res.cloudinary.com/djspmrmxw/image/upload/v1769085798/top-view-financial-instruments_b6ca7v.jpg"
+                <img loading="lazy" decoding="async" src="https://res.cloudinary.com/djspmrmxw/image/upload/f_auto,q_auto,c_limit,w_1400/v1769085798/top-view-financial-instruments_b6ca7v.jpg"
                      class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-70 group-hover:scale-105 transition-all duration-700" alt="">
                 <div class="absolute inset-0 bg-gradient-to-r from-iron/90 via-iron/30 to-transparent"></div>
               </div>
@@ -787,7 +832,7 @@
         </div>
 
         <div class="text-center mt-16 reveal delay-300">
-          <a href="/register"
+          <a href="/register/"
              class="inline-flex items-center px-10 py-4 text-base font-bold text-onyx bg-emerald-400 hover:bg-emerald-300 rounded-full transition-all duration-300 shadow-xl shadow-emerald-500/20 hover:shadow-emerald-400/30 hover:-translate-y-1">
             Start Your Journey
             <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
@@ -809,7 +854,7 @@
               <span class="font-serif italic font-normal text-pearl/25">real prosperity.</span>
             </h2>
           </div>
-          <a href="/register"
+          <a href="/register/"
              class="group inline-flex items-center text-sm font-bold text-emerald-400 hover:text-emerald-300 transition-colors reveal self-start lg:self-end">
             Join Them
             <svg class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
@@ -823,7 +868,7 @@
             <div class="flex flex-col lg:flex-row gap-8">
               <div class="flex-shrink-0">
                 <div class="w-20 h-20 lg:w-28 lg:h-28 rounded-2xl overflow-hidden border border-pearl/10">
-                  <img class="w-full h-full object-cover" src="https://res.cloudinary.com/daf9tr3lf/image/upload/v1768460781/elite/httitwekxqw2r3u86xrc.jpg" alt="Sarah Chen">
+                  <img loading="lazy" decoding="async" class="w-full h-full object-cover" src="https://res.cloudinary.com/daf9tr3lf/image/upload/f_auto,q_auto,c_fill,g_face,w_240,h_240/v1768460781/elite/httitwekxqw2r3u86xrc.jpg" alt="Sarah Chen">
                 </div>
               </div>
               <div class="flex flex-col justify-between">
@@ -844,7 +889,7 @@
           <!-- Testimonial 2 -->
           <div class="group glass-dark rounded-3xl p-8 hover:border-emerald-500/20 transition-all duration-500 hover-lift reveal delay-100 gradient-border-anim">
             <div class="w-14 h-14 rounded-xl overflow-hidden border border-pearl/10 mb-6">
-              <img class="w-full h-full object-cover" src="https://res.cloudinary.com/djspmrmxw/image/upload/v1761827409/samples/man-portrait.jpg" alt="Marcus Johnson">
+              <img loading="lazy" decoding="async" class="w-full h-full object-cover" src="https://res.cloudinary.com/djspmrmxw/image/upload/f_auto,q_auto,c_fill,g_face,w_240,h_240/v1761827409/samples/man-portrait.jpg" alt="Marcus Johnson">
             </div>
             <div class="text-gold-400 mb-4">★★★★★</div>
             <blockquote class="text-lg text-pearl leading-relaxed mb-6">
@@ -857,11 +902,11 @@
           <!-- Testimonial 3 -->
           <div class="group rounded-3xl p-8 hover-lift reveal delay-100 gradient-border-anim border border-emerald-500/20" style="background: linear-gradient(135deg, rgba(6,78,59,0.4), rgba(2,44,34,0.6));">
             <div class="w-14 h-14 rounded-xl overflow-hidden border border-emerald-500/20 mb-6">
-              <img class="w-full h-full object-cover" src="https://res.cloudinary.com/djspmrmxw/image/upload/v1769084427/latina-4573900_1280_qsuggr.jpg" alt="Emily Rodriguez">
+              <img loading="lazy" decoding="async" class="w-full h-full object-cover" src="https://res.cloudinary.com/djspmrmxw/image/upload/f_auto,q_auto,c_fill,g_face,w_240,h_240/v1769084427/latina-4573900_1280_qsuggr.jpg" alt="Emily Rodriguez">
             </div>
             <div class="text-gold-400 mb-4">★★★★★</div>
             <blockquote class="text-lg text-emerald-100/80 leading-relaxed mb-6">
-              "The interface is gorgeous and everything just works. No complexity, no confusion. LTB is the way money platforms should have always felt."
+              "The interface is gorgeous and everything just works. No complexity, no confusion. Liberty Crest is the way money platforms should have always felt."
             </blockquote>
             <p class="font-bold text-pearl">Emily Rodriguez</p>
             <p class="text-emerald-300/50 text-sm">Creative Director, NYC</p>
@@ -871,12 +916,12 @@
           <div class="lg:col-span-2 group glass-dark rounded-3xl p-8 lg:p-10 hover:border-emerald-500/20 transition-all duration-500 hover-lift reveal delay-200 gradient-border-anim">
             <div class="flex flex-col lg:flex-row gap-8 items-start lg:items-center">
               <div class="w-full lg:w-52 h-52 rounded-2xl overflow-hidden flex-shrink-0 border border-pearl/10">
-                <img class="w-full h-full object-cover" src="https://res.cloudinary.com/djspmrmxw/image/upload/v1761827414/cld-sample.jpg" alt="Cynthia Longwood">
+                <img loading="lazy" decoding="async" class="w-full h-full object-cover" src="https://res.cloudinary.com/djspmrmxw/image/upload/f_auto,q_auto,c_limit,w_1400/v1761827414/cld-sample.jpg" alt="Cynthia Longwood">
               </div>
               <div>
                 <div class="text-gold-400 mb-4">★★★★★</div>
                 <blockquote class="text-2xl font-medium text-pearl leading-relaxed mb-5">
-                  "As a business owner, liquidity is everything. LTB's instant fund movement and intelligent analytics helped me grow revenue by 40% this year."
+                  "As a business owner, liquidity is everything. Liberty Crest's instant fund movement and intelligent analytics helped me grow revenue by 40% this year."
                 </blockquote>
                 <p class="font-bold text-pearl">Cynthia Longwood</p>
                 <p class="text-pearl/40 text-sm">Founder, PetPark &amp; Co.</p>
@@ -895,7 +940,7 @@
 
       <div class="max-w-[1440px] mx-auto relative z-10">
         <div class="text-center mb-16 lg:mb-20">
-          <p class="text-xs font-bold text-emerald-400 uppercase tracking-widest mb-4 reveal">The LTB Difference</p>
+          <p class="text-xs font-bold text-emerald-400 uppercase tracking-widest mb-4 reveal">The Liberty Crest Difference</p>
           <h2 class="text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight reveal delay-100">
             Why choose Liberty Crest<br />
             <span class="font-serif italic font-normal text-pearl/25">over anything else?</span>
@@ -967,18 +1012,18 @@
           <div class="grid grid-cols-2 gap-4 reveal">
             <div class="space-y-4">
               <div class="aspect-[3/4] rounded-2xl overflow-hidden border border-pearl/5">
-                <img class="w-full h-full object-cover" src="https://res.cloudinary.com/djspmrmxw/image/upload/v1769085443/meeting-7564970_1280_hwetcu.jpg" alt="">
+                <img loading="lazy" decoding="async" class="w-full h-full object-cover" src="https://res.cloudinary.com/djspmrmxw/image/upload/f_auto,q_auto,c_limit,w_1400/v1769085443/meeting-7564970_1280_hwetcu.jpg" alt="Financial advisors in a team meeting">
               </div>
               <div class="aspect-square rounded-2xl overflow-hidden border border-pearl/5">
-                <img class="w-full h-full object-cover" src="https://res.cloudinary.com/djspmrmxw/image/upload/v1769085444/manfred-gunther-835824_1280_qefrji.jpg" alt="">
+                <img loading="lazy" decoding="async" class="w-full h-full object-cover" src="https://res.cloudinary.com/djspmrmxw/image/upload/f_auto,q_auto,c_limit,w_1400/v1769085444/manfred-gunther-835824_1280_qefrji.jpg" alt="Liberty Crest member reviewing investments">
               </div>
             </div>
             <div class="space-y-4 pt-10">
               <div class="aspect-square rounded-2xl overflow-hidden border border-pearl/5">
-                <img class="w-full h-full object-cover" src="https://res.cloudinary.com/djspmrmxw/image/upload/v1769085443/speaker-1596210_1280_q4hnfq.jpg" alt="">
+                <img loading="lazy" decoding="async" class="w-full h-full object-cover" src="https://res.cloudinary.com/djspmrmxw/image/upload/f_auto,q_auto,c_limit,w_1400/v1769085443/speaker-1596210_1280_q4hnfq.jpg" alt="Speaker presenting at a finance event">
               </div>
               <div class="aspect-[3/4] rounded-2xl overflow-hidden border border-pearl/5">
-                <img class="w-full h-full object-cover" src="https://res.cloudinary.com/djspmrmxw/image/upload/v1769085447/close-up-young-colleagues-having-meeting_jvsmgb.jpg" alt="">
+                <img loading="lazy" decoding="async" class="w-full h-full object-cover" src="https://res.cloudinary.com/djspmrmxw/image/upload/f_auto,q_auto,c_limit,w_1400/v1769085447/close-up-young-colleagues-having-meeting_jvsmgb.jpg" alt="Young professionals discussing a business plan">
               </div>
             </div>
           </div>
@@ -1008,7 +1053,7 @@
               </div>
             </div>
 
-            <a href="/register"
+            <a href="/register/"
                class="inline-flex items-center px-8 py-4 text-base font-bold text-onyx bg-emerald-400 hover:bg-emerald-300 rounded-full transition-all duration-300 shadow-xl shadow-emerald-500/20 hover:shadow-emerald-400/30 hover:-translate-y-1">
               Join Liberty Crest
               <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
@@ -1036,10 +1081,10 @@
               Can't find what you're looking for? Our support team is available around the clock.
             </p>
             <div class="flex flex-col sm:flex-row gap-4">
-              <a href="/register" class="inline-flex items-center justify-center px-7 py-3.5 text-sm font-bold text-onyx bg-emerald-400 hover:bg-emerald-300 rounded-full transition-all duration-300 shadow-lg shadow-emerald-500/20">
+              <a href="/register/" class="inline-flex items-center justify-center px-7 py-3.5 text-sm font-bold text-onyx bg-emerald-400 hover:bg-emerald-300 rounded-full transition-all duration-300 shadow-lg shadow-emerald-500/20">
                 Create Account
               </a>
-              <a href="/login" class="inline-flex items-center justify-center px-7 py-3.5 text-sm font-semibold text-pearl border border-pearl/15 hover:border-pearl/30 rounded-full transition-all duration-300">
+              <a href="/login/" class="inline-flex items-center justify-center px-7 py-3.5 text-sm font-semibold text-pearl border border-pearl/15 hover:border-pearl/30 rounded-full transition-all duration-300">
                 Sign In
               </a>
             </div>
@@ -1074,7 +1119,7 @@
                 <svg class="faq-icon w-5 h-5 text-pearl/30 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
               </button>
               <div class="faq-answer px-6">
-                <p class="text-pearl/40 leading-relaxed pb-6">LTB supports USD, EUR, and GBP multi-currency portfolios with competitive exchange rates and zero foreign transaction penalties. More currencies are added regularly.</p>
+                <p class="text-pearl/40 leading-relaxed pb-6">Liberty Crest supports USD, EUR, and GBP multi-currency portfolios with competitive exchange rates and zero foreign transaction penalties. More currencies are added regularly.</p>
               </div>
             </div>
 
@@ -1140,12 +1185,12 @@
               </p>
 
               <div class="flex flex-col sm:flex-row gap-4 reveal delay-300">
-                <a href="/register"
+                <a href="/register/"
                    class="group inline-flex items-center justify-center px-8 py-4 text-base font-bold text-onyx bg-emerald-400 hover:bg-emerald-300 rounded-full transition-all duration-300 shadow-xl shadow-emerald-500/20 hover:shadow-emerald-400/30 hover:-translate-y-1">
                   Create Free Account
                   <svg class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
                 </a>
-                <a href="/login"
+                <a href="/login/"
                    class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-pearl border border-pearl/15 hover:border-pearl/30 rounded-full transition-all duration-300 hover:-translate-y-1">
                   Sign Into Account
                 </a>
@@ -1170,8 +1215,8 @@
             <!-- Right: Image + badges -->
             <div class="relative reveal delay-200">
               <div class="rounded-3xl overflow-hidden border border-pearl/5">
-                <img class="w-full h-full object-cover aspect-square"
-                     src="https://res.cloudinary.com/djspmrmxw/image/upload/v1769082109/business-man-805763_1280_zcpgpr.jpg" alt="">
+                <img loading="lazy" decoding="async" class="w-full h-full object-cover aspect-square"
+                     src="https://res.cloudinary.com/djspmrmxw/image/upload/f_auto,q_auto,c_limit,w_1400/v1769082109/business-man-805763_1280_zcpgpr.jpg" alt="Business professional using Liberty Crest">
               </div>
               <div class="absolute -top-5 -left-4 lg:-left-6 glass-dark rounded-2xl p-4 flex items-center gap-3 border border-pearl/10 float-card">
                 <div class="text-2xl">⭐</div>
@@ -1189,6 +1234,8 @@
         </div>
       </div>
     </section>
+
+    </main>
 
     <!-- ======================================================
          FOOTER
@@ -1228,10 +1275,10 @@
           <div>
             <p class="text-sm font-bold text-pearl mb-6">Account</p>
             <ul class="space-y-3">
-              <li><a href="/register" class="text-sm text-pearl/35 hover:text-emerald-400 transition-colors underline-hover">Create Account</a></li>
-              <li><a href="/login"    class="text-sm text-pearl/35 hover:text-emerald-400 transition-colors underline-hover">Sign In</a></li>
-              <li><a href="/login"    class="text-sm text-pearl/35 hover:text-pearl transition-colors underline-hover">Portfolio Access</a></li>
-              <li><a href="/login"    class="text-sm text-pearl/35 hover:text-pearl transition-colors underline-hover">Transaction History</a></li>
+              <li><a href="/register/" class="text-sm text-pearl/35 hover:text-emerald-400 transition-colors underline-hover">Create Account</a></li>
+              <li><a href="/login/"    class="text-sm text-pearl/35 hover:text-emerald-400 transition-colors underline-hover">Sign In</a></li>
+              <li><a href="/login/"    class="text-sm text-pearl/35 hover:text-pearl transition-colors underline-hover">Portfolio Access</a></li>
+              <li><a href="/login/"    class="text-sm text-pearl/35 hover:text-pearl transition-colors underline-hover">Transaction History</a></li>
             </ul>
           </div>
         </div>
@@ -1239,14 +1286,14 @@
         <!-- Bottom bar -->
         <div class="pt-8 border-t border-pearl/5 flex flex-col lg:flex-row justify-between items-center gap-4">
           <p class="text-sm text-pearl/20 text-center lg:text-left">
-            &copy; <span id="footerYear"></span> Liberty Crest (LTB). All rights reserved.
+            &copy; <span id="footerYear"></span> Liberty Crest Equity. All rights reserved.
           </p>
           <div class="flex items-center gap-6">
             <span class="text-xs text-pearl/15 font-medium">Enterprise-Grade Security</span>
             <span class="w-1 h-1 bg-pearl/10 rounded-full"></span>
             <span class="text-xs text-pearl/15 font-medium">256-bit Encrypted</span>
             <span class="w-1 h-1 bg-pearl/10 rounded-full"></span>
-            <span class="text-xs text-pearl/15 font-medium">LTB &copy; <span class="ltb-year"></span></span>
+            <span class="text-xs text-pearl/15 font-medium">Liberty Crest &copy; <span class="ltb-year"></span></span>
           </div>
         </div>
       </div>

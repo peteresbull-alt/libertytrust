@@ -1,0 +1,33 @@
+{% load static %}<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Not Found | Liberty Crest Equity</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/x-icon" href="{% static 'icons/favicon.ico' %}" />
+    <meta name="theme-color" content="#10b981" />
+    <style>
+      *{box-sizing:border-box;margin:0}
+      body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+        background:#0A0A0A;color:#F9FAFB;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
+      img{height:64px;width:auto;margin-bottom:32px}
+      h1{font-size:clamp(2rem,6vw,3rem);margin-bottom:12px}
+      p{color:rgba(249,250,251,.55);max-width:420px;margin:0 auto 32px;line-height:1.6}
+      .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+      a.btn{display:inline-block;padding:12px 28px;border-radius:999px;font-weight:700;text-decoration:none}
+      .primary{background:#34d399;color:#0A0A0A}.ghost{border:1px solid rgba(249,250,251,.2);color:#F9FAFB}
+    </style>
+  </head>
+  <body>
+    <main>
+      <a href="/"><img src="{% static 'images/LibertyCrest.png' %}" alt="Liberty Crest" /></a>
+      <h1>Page not found</h1>
+      <p>The page you're looking for doesn't exist or has moved.</p>
+      <div class="row">
+        <a class="btn primary" href="/">Go to homepage</a>
+        <a class="btn ghost" href="/login/">Sign in</a>
+      </div>
+    </main>
+  </body>
+</html>
