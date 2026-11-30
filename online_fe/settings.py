@@ -333,7 +333,10 @@ X_FRAME_OPTIONS = 'DENY'
 
 APP_NAME = 'Online FE'
 FRONTEND_URL = 'http://localhost:3000'
-SITE_URL = config('SITE_URL', default='https://www.libertycrestequity.com')
+# Public address of the site. Used for canonical URLs, sitemap, social images
+# and links/logos inside emails. Deliberately NOT read from the environment:
+# a stale SITE_URL env var on Vercel previously pointed all of these at the old domain.
+SITE_URL = 'https://www.libertycrestequity.com'
 # Hosts that are always served with noindex (deployment previews / duplicates).
 SEO_NOINDEX_HOST_SUFFIXES = ('.vercel.app',)
 
