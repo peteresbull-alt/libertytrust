@@ -334,12 +334,22 @@ X_FRAME_OPTIONS = 'DENY'
 APP_NAME = 'Online FE'
 FRONTEND_URL = 'http://localhost:3000'
 SITE_URL = config('SITE_URL', default='https://www.libertycrestequity.com')
+# Hosts that are always served with noindex (deployment previews / duplicates).
+SEO_NOINDEX_HOST_SUFFIXES = ('.vercel.app',)
 
 # ============================================
-# RESEND (TRANSACTIONAL EMAIL)
+# EMAIL (SMTP — Namecheap Private Email)
 # ============================================
-RESEND_KEY = config('RESEND_KEY', default='')
-RESEND_FROM_EMAIL = config('RESEND_FROM_EMAIL', default='Liberty Crest Equity <no-reply@libertycrestequity.com>')
+EMAIL_BACKEND = 'app.mail_backend.EmailBackend'  # Django SMTP + certifi CA bundle
+EMAIL_HOST = config('EMAIL_HOST', default='mail.privateemail.com')
+EMAIL_PORT = config('EMAIL_PORT', default=465, cast=int)
+EMAIL_USE_SSL = config('EMAIL_USE_SSL', default=True, cast=bool)    # port 465
+EMAIL_USE_TLS = config('EMAIL_USE_TLS', default=False, cast=bool)   # port 587 (STARTTLS)
+EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='support@libertycrestequity.com')
+EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
+EMAIL_TIMEOUT = config('EMAIL_TIMEOUT', default=20, cast=int)
+DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='Liberty Crest Equity <support@libertycrestequity.com>')
+SERVER_EMAIL = DEFAULT_FROM_EMAIL
 
 
 

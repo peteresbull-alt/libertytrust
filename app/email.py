@@ -1,17 +1,19 @@
 """
-Transactional email templates & senders for the app, powered by Resend.
+Transactional email templates & senders for the app, sent over SMTP
+(Namecheap Private Email — see EMAIL_* settings).
 
 Each `*_email_html` function returns a self-contained HTML string for a
-specific email. Each `send_*_email` function sends that email via Resend.
+specific email. Each `send_*_email` function sends that email.
 """
 import logging
+import re
+from html import unescape
 
-import resend
 from django.conf import settings
+from django.core.mail import EmailMultiAlternatives
+from django.utils.html import strip_tags
 
 logger = logging.getLogger(__name__)
-
-resend.api_key = settings.RESEND_KEY
 
 LOGO_URL = f"{settings.SITE_URL}/static/images/LibertyCrest.png"
 
@@ -147,50 +149,66 @@ def welcome_email_html(user):
     )
 
 
+def _html_to_text(html):
+    """Plain-text fallback for an HTML email (improves deliverability)."""
+    html = re.sub(r"(?is)<(head|style|script)\b.*?</\1>", "", html)
+    html = re.sub(r"(?i)<br\s*/?>|</(p|div|tr|h[1-6]|li)>", "\n", html)
+    text = unescape(strip_tags(html))
+    lines = [re.sub(r"[ \t\u00a0]+", " ", ln).strip() for ln in text.splitlines()]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+
+
+def send_html_email(to, subject, html, *, kind="email"):
+    """
+    Send an HTML email (with plain-text alternative) to one address.
+    Returns True on success, False if skipped or failed. Never raises.
+    """
+    if not to:
+        return False
+    if not settings.EMAIL_HOST_PASSWORD:
+        logger.warning("EMAIL_HOST_PASSWORD is not configured; skipping %s to %s", kind, to)
+        return False
+    try:
+        msg = EmailMultiAlternatives(
+            subject=subject,
+            body=_html_to_text(html),
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            to=[to],
+            reply_to=[settings.EMAIL_HOST_USER],
+        )
+        msg.attach_alternative(html, "text/html")
+        return msg.send(fail_silently=False) == 1
+    except Exception:
+        logger.exception("Failed to send %s to %s", kind, to)
+        return False
+
+
 def send_welcome_email(user):
     """
-    Email a new user a welcome message after they register. Returns the
-    Resend response dict, or None if the email was skipped or failed to send.
+    Email a new user a welcome message after they register.
+    Returns True if sent, False if skipped or failed.
     """
     if not user.email:
-        return None
-
-    if not settings.RESEND_KEY:
-        logger.warning("RESEND_KEY is not configured; skipping welcome email to %s", user.email)
-        return None
-
-    try:
-        return resend.Emails.send({
-            "from": settings.RESEND_FROM_EMAIL,
-            "to": [user.email],
-            "subject": "Welcome to Liberty Crest Equity",
-            "html": welcome_email_html(user),
-        })
-    except Exception:
-        logger.exception("Failed to send welcome email to %s", user.email)
-        return None
+        return False
+    return send_html_email(
+        user.email,
+        "Welcome to Liberty Crest Equity",
+        welcome_email_html(user),
+        kind="welcome email",
+    )
 
 
 def send_tac_email(user, tac_code):
     """
     Email the user their Transfer Authorization Code, if they have opted in
-    via `user.can_receive_tac_mail`. Returns the Resend response dict, or
-    None if the email was skipped or failed to send.
+    via `user.can_receive_tac_mail`. Returns True if sent, False if skipped
+    or failed.
     """
     if not user.can_receive_tac_mail or not user.email:
-        return None
-
-    if not settings.RESEND_KEY:
-        logger.warning("RESEND_KEY is not configured; skipping TAC email to %s", user.email)
-        return None
-
-    try:
-        return resend.Emails.send({
-            "from": settings.RESEND_FROM_EMAIL,
-            "to": [user.email],
-            "subject": "Your Transfer Authorization Code",
-            "html": tac_email_html(user, tac_code),
-        })
-    except Exception:
-        logger.exception("Failed to send TAC email to %s", user.email)
-        return None
+        return False
+    return send_html_email(
+        user.email,
+        "Your Transfer Authorization Code",
+        tac_email_html(user, tac_code),
+        kind="TAC email",
+    )

@@ -20,6 +20,19 @@ def canonical_host():
     return urlparse(site_url()).hostname or ""
 
 
+def request_host(request):
+    return (request.get_host() or "").split(":")[0].lower()
+
+
+def is_preview_host(host):
+    """
+    Hosts that must never be indexed (deployment previews such as *.vercel.app).
+    Deliberately an explicit list: a stale SITE_URL must never de-index the real site.
+    """
+    suffixes = tuple(getattr(settings, "SEO_NOINDEX_HOST_SUFFIXES", (".vercel.app",)))
+    return host.endswith(suffixes)
+
+
 # Pages that search engines may index. Everything else (dashboard, accounts,
 # transfers, admin, API, OTP …) is private and gets `noindex`.
 PUBLIC_URL_NAMES = ("landing_home", "register", "login")
@@ -46,8 +59,7 @@ def seo_context(request):
 @require_GET
 @cache_control(max_age=86400, public=True)
 def robots_txt(request):
-    host = (request.get_host() or "").split(":")[0]
-    if host != canonical_host() and not settings.DEBUG:
+    if is_preview_host(request_host(request)):
         # Preview / *.vercel.app hosts must never compete with the real domain.
         lines = ["User-agent: *", "Disallow: /"]
     else:
@@ -113,7 +125,7 @@ sitemaps = {"pages": StaticPagesSitemap}
 class SEOHeadersMiddleware:
     """
     Adds `X-Robots-Tag: noindex, nofollow` to:
-      * every response served from a non-canonical host (e.g. *.vercel.app),
+      * every response served from a preview host (e.g. *.vercel.app),
       * every private page (anything not in PUBLIC_URL_NAMES / sitemap / robots / static).
     """
 
@@ -130,8 +142,7 @@ class SEOHeadersMiddleware:
             self._public = public_paths()
 
         path = request.path
-        host = (request.get_host() or "").split(":")[0]
-        wrong_host = not settings.DEBUG and host != canonical_host()
+        wrong_host = is_preview_host(request_host(request))
         private = not (
             path in self._public
             or path in self.ALWAYS_OK_PATHS
